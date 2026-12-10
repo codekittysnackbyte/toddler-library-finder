@@ -1,0 +1,9 @@
+gradio==6.30.0
+ollama==0.6.3
+pydantic==2.14.1
+chromadb==1.5.9
+sentence-transformers==6.2.0
+mcp==2.3.0
+httpx2==2.16.0
+requests==2.34.2
+pymupdf==2.0        # only needed for scripts/

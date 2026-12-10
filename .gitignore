@@ -1,0 +1,27 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# macOS
+.DS_Store
+
+# Source PDFs (large, third-party)
+data/*.pdf
+data/award_pdfs/
+
+# Intermediate pipeline outputs (books.db and chroma/ are kept)
+data/*_books.json
+data/*_review.json
+data/*_validation.json
+data/extracted_books*.json
+data/extraction_review*.json
+data/database_inspection.json
+data/enrichment_*/
+data/google_books_*/
+data/award_consolidation/
+data/award_author_recovery/
+data/book_data_audit/
+# Curriculum topic names (local only)
+data/curriculum_topics.json
