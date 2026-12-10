@@ -84,8 +84,7 @@ Then open http://127.0.0.1:7860.
 ## Data sources
 
 - **Curated book list** (shown as "Curated list" in the app): a hand-built list
-  that started from picture books recommended in Busy Toddler's
-  [*Playing Preschool*](https://busytoddler.com) curriculum (Year 1 and Year 2),
+  that started from picture books recommended in Busy Toddler's curriculum,
   plus books I added manually from web searches. The app doesn't record which
   of these sources a book came from.
 - **Awards:** official honor lists for the Caldecott, Geisel, Sibert, Batchelder,
