@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1090" viewBox="0 0 1000 1090" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="1090" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#202124">Toddler Library Finder · Architecture</text>
+  <text x="40" y="74" font-size="14.5" fill="#5F6368">Agentic RAG: search local books first, look further only when needed, then check the public library</text>
+
+  <!-- UI -->
+  <rect x="300" y="98" width="400" height="56" rx="10" fill="#E8F0FE" stroke="#4C7BD9" stroke-width="1.5"/>
+  <text x="500" y="122" font-size="16" font-weight="700" fill="#202124" text-anchor="middle">Gradio web UI</text>
+  <text x="500" y="142" font-size="13" fill="#5F6368" text-anchor="middle">topic · age range · number of books</text>
+  <line x1="500" y1="154" x2="500" y2="182" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Orchestrator container -->
+  <rect x="30" y="186" width="940" height="560" rx="14" fill="#FAFAF7" stroke="#9AA0A6" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="54" y="214" font-size="16" font-weight="700" fill="#202124">Custom agent orchestrator</text>
+  <text x="270" y="214" font-size="13" fill="#5F6368">Python · asyncio · Pydantic structured outputs</text>
+
+  <!-- Row 1: Local RAG -->
+  <rect x="54" y="232" width="500" height="80" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.3"/>
+  <circle cx="82" cy="260" r="14" fill="#202124"/><text x="82" y="265" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="106" y="265" font-size="16" font-weight="700" fill="#202124">Local RAG search</text>
+  <text x="106" y="290" font-size="13.5" fill="#3C4043">Embed the request, run vector search, load book records</text>
+  <line x1="554" y1="272" x2="606" y2="272" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="610" y="232" width="336" height="80" rx="10" fill="#FEF3DD" stroke="#D9A23A" stroke-width="1.5"/>
+  <text x="626" y="256" font-size="14" font-weight="700" fill="#202124">Sentence Transformers → ChromaDB</text>
+  <text x="626" y="276" font-size="12.5" fill="#3C4043">all-MiniLM-L6-v2 · cosine similarity</text>
+  <text x="626" y="298" font-size="12.5" fill="#3C4043"><tspan font-weight="700">SQLite</tspan> · 1,307 books · 6 children's book awards</text>
+
+  <line x1="304" y1="312" x2="304" y2="338" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Sufficiency check -->
+  <rect x="54" y="342" width="500" height="80" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.3"/>
+  <circle cx="82" cy="370" r="14" fill="#202124"/><text x="82" y="375" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="106" y="375" font-size="16" font-weight="700" fill="#202124">Sufficiency check</text>
+  <text x="106" y="400" font-size="13.5" fill="#3C4043">Rules + LLM pick relevant books and decide if more are needed</text>
+  <line x1="554" y1="382" x2="606" y2="382" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="610" y="342" width="336" height="80" rx="10" fill="#F1E9FB" stroke="#8E5CC7" stroke-width="1.5"/>
+  <text x="626" y="366" font-size="14" font-weight="700" fill="#202124">Qwen3 4B LLM · Ollama</text>
+  <text x="626" y="386" font-size="12.5" fill="#3C4043">Runs locally · JSON output validated</text>
+  <text x="626" y="406" font-size="12.5" fill="#3C4043">with Pydantic · also used in steps 3 and 4</text>
+
+  <line x1="304" y1="422" x2="304" y2="448" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="316" y="440" font-size="12" font-style="italic" fill="#5F6368">only if not enough books</text>
+
+  <!-- Row 3: Google Books -->
+  <rect x="54" y="452" width="500" height="80" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.3"/>
+  <circle cx="82" cy="480" r="14" fill="#202124"/><text x="82" y="485" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="106" y="485" font-size="16" font-weight="700" fill="#202124">Google Books discovery</text>
+  <rect x="482" y="466" width="56" height="22" rx="11" fill="#F1E9FB" stroke="#8E5CC7"/><text x="510" y="481" font-size="11.5" font-weight="700" fill="#6A3FA3" text-anchor="middle">Qwen</text>
+  <text x="106" y="510" font-size="13.5" fill="#3C4043">LLM screens each candidate: accept or reject</text>
+  <line x1="554" y1="492" x2="606" y2="492" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="610" y="452" width="336" height="80" rx="10" fill="#E3F4F1" stroke="#2E9C8A" stroke-width="1.5"/>
+  <text x="626" y="476" font-size="14" font-weight="700" fill="#202124">Custom MCP server (stdio)</text>
+  <text x="626" y="496" font-size="12.5" fill="#3C4043">Python MCP SDK</text>
+  <text x="626" y="516" font-size="12.5" fill="#3C4043">→ <tspan font-weight="700">Google Books API</tspan></text>
+
+  <line x1="304" y1="532" x2="304" y2="558" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="316" y="550" font-size="12" font-style="italic" fill="#5F6368">fallback if still short</text>
+
+  <!-- Row 4: Tavily -->
+  <rect x="54" y="562" width="500" height="80" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.3"/>
+  <circle cx="82" cy="590" r="14" fill="#202124"/><text x="82" y="595" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="106" y="595" font-size="16" font-weight="700" fill="#202124">Web search fallback</text>
+  <rect x="482" y="576" width="56" height="22" rx="11" fill="#F1E9FB" stroke="#8E5CC7"/><text x="510" y="591" font-size="11.5" font-weight="700" fill="#6A3FA3" text-anchor="middle">Qwen</text>
+  <text x="106" y="620" font-size="13.5" fill="#3C4043">LLM extracts book titles and authors from web results</text>
+  <line x1="554" y1="602" x2="606" y2="602" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="610" y="562" width="336" height="80" rx="10" fill="#E3F4F1" stroke="#2E9C8A" stroke-width="1.5"/>
+  <text x="626" y="586" font-size="14" font-weight="700" fill="#202124">Tavily hosted MCP server</text>
+  <text x="626" y="606" font-size="12.5" fill="#3C4043">MCP client · Streamable HTTP</text>
+  <text x="626" y="626" font-size="12.5" fill="#3C4043">→ <tspan font-weight="700">Tavily web search</tspan></text>
+
+  <line x1="304" y1="642" x2="304" y2="660" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: Library -->
+  <rect x="54" y="664" width="500" height="68" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.3"/>
+  <circle cx="82" cy="690" r="14" fill="#202124"/><text x="82" y="695" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="106" y="695" font-size="16" font-weight="700" fill="#202124">Library availability</text>
+  <text x="106" y="718" font-size="13.5" fill="#3C4043">Strict title + author or ISBN matching</text>
+  <line x1="554" y1="698" x2="606" y2="698" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="610" y="664" width="336" height="68" rx="10" fill="#E3F4F1" stroke="#2E9C8A" stroke-width="1.5"/>
+  <text x="626" y="688" font-size="14" font-weight="700" fill="#202124">Custom MCP server (stdio)</text>
+  <text x="626" y="710" font-size="12.5" fill="#3C4043">→ <tspan font-weight="700">Syosset Public Library catalog</tspan></text>
+
+  <!-- Results -->
+  <line x1="500" y1="746" x2="500" y2="772" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="250" y="776" width="500" height="56" rx="10" fill="#E8F0FE" stroke="#4C7BD9" stroke-width="1.5"/>
+  <text x="500" y="800" font-size="16" font-weight="700" fill="#202124" text-anchor="middle">Results table</text>
+  <text x="500" y="820" font-size="13" fill="#5F6368" text-anchor="middle">title · author · source · awards · library status · location · call number</text>
+
+  <!-- Offline pipeline -->
+  <rect x="30" y="858" width="940" height="138" rx="14" fill="#EEF5E9" stroke="#6A9A4B" stroke-width="1.5"/>
+  <text x="54" y="886" font-size="16" font-weight="700" fill="#202124">Offline data pipeline</text>
+  <text x="232" y="886" font-size="13" fill="#5F6368">builds the local database and search index ahead of time</text>
+
+  <g font-size="12.5" fill="#202124" text-anchor="middle">
+    <rect x="54"  y="902" width="134" height="76" rx="8" fill="#FFFFFF" stroke="#6A9A4B"/>
+    <text x="121" y="932" font-weight="700">Book lists &amp;</text><text x="121" y="950" font-weight="700">award lists</text><text x="121" y="968" fill="#5F6368">PDFs</text>
+    <line x1="188" y1="940" x2="204" y2="940" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="208" y="902" width="134" height="76" rx="8" fill="#FFFFFF" stroke="#6A9A4B"/>
+    <text x="275" y="932" font-weight="700">Rule-based</text><text x="275" y="950" font-weight="700">extraction</text><text x="275" y="968" fill="#5F6368">PyMuPDF</text>
+    <line x1="342" y1="940" x2="358" y2="940" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="362" y="902" width="134" height="76" rx="8" fill="#FFFFFF" stroke="#6A9A4B"/>
+    <text x="429" y="932" font-weight="700">Validate &amp;</text><text x="429" y="950" font-weight="700">consolidate</text><text x="429" y="968" fill="#5F6368">Python scripts</text>
+    <line x1="496" y1="940" x2="512" y2="940" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="516" y="902" width="134" height="76" rx="8" fill="#FEF3DD" stroke="#D9A23A"/>
+    <text x="583" y="932" font-weight="700">Structured</text><text x="583" y="950" font-weight="700">database</text><text x="583" y="968" fill="#5F6368">SQLite</text>
+    <line x1="650" y1="940" x2="666" y2="940" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="670" y="902" width="134" height="76" rx="8" fill="#FFFFFF" stroke="#6A9A4B"/>
+    <text x="737" y="932" font-weight="700">Metadata</text><text x="737" y="950" font-weight="700">enrichment</text><text x="737" y="968" fill="#5F6368">Google Books API</text>
+    <line x1="804" y1="940" x2="820" y2="940" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="824" y="902" width="122" height="76" rx="8" fill="#FEF3DD" stroke="#D9A23A"/>
+    <text x="885" y="932" font-weight="700">Embeddings</text><text x="885" y="950" font-weight="700">→ ChromaDB</text><text x="885" y="968" fill="#5F6368">Sentence Transf.</text>
+  </g>
+
+  <!-- Legend / tech stack -->
+  <g font-size="12.5" fill="#3C4043">
+    <rect x="40"  y="1024" width="14" height="14" rx="3" fill="#E8F0FE" stroke="#4C7BD9"/><text x="60"  y="1036">UI · Gradio</text>
+    <rect x="160" y="1024" width="14" height="14" rx="3" fill="#F1E9FB" stroke="#8E5CC7"/><text x="180" y="1036">LLM · Qwen3 4B, Ollama</text>
+    <rect x="345" y="1024" width="14" height="14" rx="3" fill="#E3F4F1" stroke="#2E9C8A"/><text x="365" y="1036">Tools · MCP client &amp; server</text>
+    <rect x="555" y="1024" width="14" height="14" rx="3" fill="#FEF3DD" stroke="#D9A23A"/><text x="575" y="1036">Data · SQLite, ChromaDB</text>
+    <rect x="750" y="1024" width="14" height="14" rx="3" fill="#EEF5E9" stroke="#6A9A4B"/><text x="770" y="1036">Offline pipeline</text>
+    <text x="40" y="1066" fill="#5F6368">Python · asyncio · Pydantic · Sentence Transformers · ChromaDB · SQLite · Ollama · Qwen3 · MCP · Google Books API · Tavily · PyMuPDF · Gradio</text>
+  </g>
+</svg>

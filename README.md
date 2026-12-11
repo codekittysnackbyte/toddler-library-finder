@@ -23,18 +23,7 @@ Given a request like *"10 picture books about cold weather for ages 2–3"*, the
 4. **Checks library availability.** A custom MCP server queries the Syosset Public
    Library catalog for each book's status, location and call number.
 
-```
-User request
-   │
-   ▼
-Local RAG (SQLite + ChromaDB) ──► Sufficiency check (Qwen via Ollama)
-                                        │ not enough
-                                        ▼
-                         Google Books MCP ──► Tavily MCP (fallback)
-                                        │
-                                        ▼
-                         Syosset Library MCP ──► Results table (Gradio)
-```
+![Architecture](docs/architecture.svg)
 
 ### Library status
 
@@ -59,7 +48,7 @@ available, so "Not Found" can also mean the record exists but didn't match.
 | `mcp_clients/` | MCP clients (Google Books, Tavily, Syosset Library) |
 | `scripts/` | Data pipeline: PDF extraction, award list import and validation, Google Books enrichment, embedding build |
 | `data/` | `books.db` (SQLite) and `chroma/` (vector index) |
-| `docs/` | Screenshot |
+| `docs/` | Screenshot and architecture diagram |
 
 ## Running locally
 
