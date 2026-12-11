@@ -102,3 +102,11 @@ easier to debug.
 
 - The Syosset Library lookup uses the library catalog's public search endpoint;
   it isn't an official API.
+
+## License
+
+Code is licensed under the [Apache License 2.0](LICENSE).
+
+Book descriptions and metadata in `data/` come from third-party sources
+(Google Books, published award lists) and remain subject to their original
+terms. The PDF extraction scripts use PyMuPDF, which is licensed under AGPL-3.0.
